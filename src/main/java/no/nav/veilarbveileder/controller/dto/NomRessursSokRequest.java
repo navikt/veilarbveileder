@@ -6,7 +6,7 @@ import jakarta.validation.constraints.Size;
 
 public record NomRessursSokRequest(
         @NotBlank
-        @Size(min = 2, max = 100)
+        @Size(min = 3, max = 100)
         @Pattern(regexp = "^[^\\p{Cntrl}]+$")
         String soketekst
 ) {
