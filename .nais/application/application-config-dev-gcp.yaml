@@ -88,6 +88,8 @@ spec:
           namespace: poao
         - application: norg2
           namespace: org
+        - application: nom-api
+          namespace: nom
       external:
         - host: obo-unleash-api.nav.cloud.nais.io
   env:
@@ -101,5 +103,11 @@ spec:
       value: https://graph.microsoft.com/v1.0
     - name: MICROSOFT_GRAPH_SCOPE
       value: https://graph.microsoft.com/.default
+    - name: NOM_API_URL
+      value: http://nom-api.nom
+    - name: NOM_API_SCOPE
+      value: api://dev-gcp.nom.nom-api/.default
+    - name: NOM_SEARCH_ENABLED
+      value: "true"
   envFrom:
     - secret: veilarbveileder-unleash-api-token

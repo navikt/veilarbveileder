@@ -21,8 +21,10 @@ import no.nav.common.utils.EnvironmentUtils.isProduction
 import no.nav.poao_tilgang.client.PoaoTilgangCachedClient
 import no.nav.poao_tilgang.client.PoaoTilgangClient
 import no.nav.poao_tilgang.client.PoaoTilgangHttpClient
+import no.nav.veilarbveileder.service.NomRessursSokClient
 import no.nav.veilarbveileder.utils.DevNomClient
 import org.springframework.beans.factory.annotation.Value
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty
 import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
@@ -95,6 +97,17 @@ class ApplicationConfig {
         val serviceTokenSupplier =
             Supplier { tokenClient.createMachineToMachineToken(environmentProperties.nomApiScope) }
         return CachedNomClient(NomClientImpl(environmentProperties.nomApiUrl, serviceTokenSupplier))
+    }
+
+    @Bean
+    @ConditionalOnProperty(name = ["app.env.nomSearchEnabled"], havingValue = "true")
+    fun nomRessursSokClient(
+        tokenClient: AzureAdMachineToMachineTokenClient,
+        environmentProperties: EnvironmentProperties
+    ): NomRessursSokClient {
+        val serviceTokenSupplier =
+            Supplier { tokenClient.createMachineToMachineToken(environmentProperties.nomApiScope) }
+        return NomRessursSokClient(environmentProperties.nomApiUrl, serviceTokenSupplier)
     }
 
     @Bean

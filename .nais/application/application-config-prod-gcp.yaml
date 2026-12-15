@@ -104,5 +104,7 @@ spec:
       value: http://nom-api.nom
     - name: NOM_API_SCOPE
       value: api://prod-gcp.nom.nom-api/.default
+    - name: NOM_SEARCH_ENABLED
+      value: "false"
   envFrom:
     - secret: veilarbveileder-unleash-api-token
