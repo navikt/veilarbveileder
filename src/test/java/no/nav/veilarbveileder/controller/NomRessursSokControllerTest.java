@@ -20,9 +20,10 @@ class NomRessursSokControllerTest {
         doThrow(new ResponseStatusException(HttpStatus.FORBIDDEN))
                 .when(authService).sjekkTilgangTilModia();
         NomRessursSokController controller = new NomRessursSokController(authService, searchService);
+        NomRessursSokRequest request = new NomRessursSokRequest("Ada");
 
         ResponseStatusException exception = assertThrows(ResponseStatusException.class,
-                () -> controller.search(new NomRessursSokRequest("Ada")));
+                () -> controller.search(request));
         assertEquals(HttpStatus.FORBIDDEN, exception.getStatusCode());
         verifyNoInteractions(searchService);
     }
