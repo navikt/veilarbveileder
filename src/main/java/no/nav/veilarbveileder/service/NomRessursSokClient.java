@@ -76,12 +76,7 @@ public class NomRessursSokClient {
                 throw new NomRessursSokException("NOM returnerte tomt svar");
             }
 
-            JsonNode graphQlResponse;
-            try {
-                graphQlResponse = objectMapper.readTree(response.body().string());
-            } catch (JacksonException e) {
-                throw new NomRessursSokException("Kunne ikke lese svar fra NOM", e);
-            }
+            JsonNode graphQlResponse = parseGraphQlResponse(response.body().string());
             JsonNode errors = graphQlResponse == null ? null : graphQlResponse.get("errors");
             JsonNode data = graphQlResponse == null ? null : graphQlResponse.get("data");
             JsonNode searchResults = data == null ? null : data.get("searchRessurs");
@@ -93,6 +88,14 @@ public class NomRessursSokClient {
                     .toList();
         } catch (IOException e) {
             throw new NomRessursSokException("NOM kunne ikke nås", e);
+        }
+    }
+
+    private JsonNode parseGraphQlResponse(String responseBody) {
+        try {
+            return objectMapper.readTree(responseBody);
+        } catch (JacksonException e) {
+            throw new NomRessursSokException("Kunne ikke lese svar fra NOM", e);
         }
     }
 
